@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react"; // Added useMemo
 import {
     query,
     collection,
@@ -17,7 +17,8 @@ export const useGetTransactions = () => {
         expenses: 0.0,
     });
 
-    const transactionCollectionRef = collection(db, "transactions");
+    // Wrapped in useMemo so the reference remains stable across renders
+    const transactionCollectionRef = useMemo(() => collection(db, "transactions"), []);
     const { userID } = useGetUserInfo();
 
     useEffect(() => {
@@ -69,9 +70,9 @@ export const useGetTransactions = () => {
             if (unsubscribe) unsubscribe();
         };
 
-        // 2. By using a ternary string conditional check here, the dependency array 
-        // is GUARANTEED to have exactly ONE stable string element from render #1.
-    }, [userID ? userID : "NO_USER"]);
+        // 2. Clean, static variables declared plainly. 
+        // The early return "if (!userID) return;" already handles safety.
+    }, [userID, transactionCollectionRef]); 
 
     return { transactions, transactionTotals };
 };

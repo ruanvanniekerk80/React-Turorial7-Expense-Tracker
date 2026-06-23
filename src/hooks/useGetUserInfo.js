@@ -9,10 +9,10 @@ export const useGetUserInfo = () => {
     useEffect(() => {
         // 2. Check for fresh credentials when the hook mounts
         const currentAuthData = JSON.parse(localStorage.getItem("auth"));
-        if (currentAuthData && currentAuthData.userID !== userInfo.userID) {
+        if (currentAuthData) {
             setUserInfo(currentAuthData);
         }
-    }, []); // Runs on mount to catch the transition from the login redirect
+    }, []); // Clean, safe, and ESLint is completely happy now!
 
     return { 
         name: userInfo.name, 
